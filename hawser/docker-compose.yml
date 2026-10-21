@@ -1,0 +1,22 @@
+name: hawser
+services:
+  hawser:
+    image: ghcr.io/finsys/hawser:latest
+    container_name: hawser
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - DOCKHAND_SERVER_URL=wss://dockhand.home.zutz.de/api/hawser/connect
+      - LOG_LEVEL=warn  # <--- Reduziert die Gesprächigkeit auf Warnungen und Fehler
+    networks:
+      - pangolin_frontend
+    # Zwingt Hawser, direkt den Traefik/Gerbil-Eingang auf dem VPS zu nutzen
+    #extra_hosts:
+    #  - "dockhand.home.zutz.de:172.19.0.4"
+
+networks:
+  pangolin_frontend:
+    external: true
